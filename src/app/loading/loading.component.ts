@@ -1,4 +1,4 @@
-import {Component, inject, Signal} from "@angular/core";
+import {Component, inject, signal, Signal} from "@angular/core";
 import {MatProgressSpinner} from "@angular/material/progress-spinner";
 import {LoadingService} from "./loading.service";
 
@@ -9,7 +9,6 @@ import {LoadingService} from "./loading.service";
     imports: [MatProgressSpinner]
 })
 export class LoadingIndicatorComponent {
-
-
-
+  private _loadingService = inject(LoadingService);
+  loading = this._loadingService.loading
 }

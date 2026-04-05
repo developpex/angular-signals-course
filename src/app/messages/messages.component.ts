@@ -11,6 +11,10 @@ import {NgClass} from "@angular/common";
     ]
 })
 export class MessagesComponent {
+  private _messageService = inject(MessagesService)
+  message = this._messageService.message;
 
-
+  protected onClose() {
+    this._messageService.clear()
+  }
 }
